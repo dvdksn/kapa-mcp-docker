@@ -20,11 +20,12 @@ if (!apiKey || !projectId || !integrationId) {
 }
 
 // Register Kapa.ai tools
+// IMPORTANT: Replace 'acme' with your actual project name (e.g., 'circleCI', 'stripe', etc.)
 server.tool(
-  "ask_kapa_question",
-  "Ask a question to Kapa.ai and get an answer",
+  "ask_acme_question",  // TODO: Replace 'acme' with your project name
+  "Ask a question about ACME documentation and get an answer",  // TODO: Replace 'ACME' with your project name
   {
-    query: z.string().describe("The question about kapa.ai to ask"),
+    query: z.string().describe("The question about ACME to ask"),  // TODO: Replace 'ACME' with your project name
   },
   async ({ query }) => {
     try {
@@ -74,10 +75,10 @@ server.tool(
 );
 
 server.tool(
-  "search_kapa_sources",
-  "Search Kapa.ai documentation sources",
+  "search_acme_sources",  // TODO: Replace 'acme' with your project name
+  "Search ACME documentation sources",  // TODO: Replace 'ACME' with your project name
   {
-    query: z.string().describe("The search query to find relevant Kapa.ai documentation"),
+    query: z.string().describe("The search query to find relevant ACME documentation"),  // TODO: Replace 'ACME' with your project name
   },
   async ({ query }) => {
     try {

@@ -1,11 +1,27 @@
 # Kapa MCP Server
 
-A Model Context Protocol (MCP) server that provides access to Kapa.ai's documentation and Q&A capabilities.
+A Model Context Protocol (MCP) server that provides access to Kapa.ai's documentation and Q&A capabilities for any project enrolled with Kapa.
+
+## Important: Customizing for Your Project
+
+This MCP server can be used to query any project that's enrolled with Kapa.ai, not just Kapa itself. The code uses "ACME" as a placeholder name that you should replace with your actual project name.
+
+**Before using this server, you MUST:**
+
+1. Replace all instances of "ACME" and "acme" in `src/index.ts` with your project name:
+   - Change `"ask_acme_question"` to `"ask_yourproject_question"`
+   - Change `"Ask a question about ACME documentation"` to `"Ask a question about YourProject documentation"`
+   - Change `"The question about ACME to ask"` to `"The question about YourProject to ask"`
+   - Similarly update the search tool names and descriptions
+
+2. Look for the TODO comments in the code that indicate where to make these changes
+
+This customization is crucial because LLM applications use tool names and descriptions to understand when and how to use them. Using project-specific names helps the LLM make appropriate tool calls for your documentation.
 
 ## Features
 
-- **ask_kapa_question**: Query Kapa.ai's chat API for answers
-- **search_kapa_sources**: Search through Kapa.ai documentation sources
+- **ask_acme_question**: Query Kapa.ai's chat API for answers about your enrolled project (replace "acme" with your project name)
+- **search_acme_sources**: Search through your project's documentation sources via Kapa.ai (replace "acme" with your project name)
 
 ## Prerequisites
 
